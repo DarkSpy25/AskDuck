@@ -1,0 +1,24 @@
+# Your eval questions. Write them before looking at what any model answers.
+#
+# Format:
+#
+# - id: short-unique-name
+#   question: The question in plain English. Say which columns you want back.
+#   split: dev              # dev = for tuning, test = only for final numbers
+#   gold_sql: |
+#     SELECT ...
+#   ordered: true           # optional: the order of the rows matters
+#   tags: [join, date]      # optional: for spotting what kinds of question fail
+#
+# - id: another-name
+#   question: Something the data can't answer.
+#   split: test
+#   should_refuse: true     # instead of gold_sql
+#
+# Tips:
+# - Scoring needs the same number of columns as your SQL, so be specific. "Which 5 sellers
+#   sold the most?" is unclear: sellers only, or sellers and their sales?
+# - "Top 5" questions need a clear winner. Ties make correct answers look wrong.
+# - Relative dates ("last month") count from 2018-08-31.
+# - Check your SQL with: .venv/bin/python -m eval.run_eval --check-gold
+[]
