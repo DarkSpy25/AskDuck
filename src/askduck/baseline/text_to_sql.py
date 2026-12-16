@@ -1,11 +1,13 @@
 """Setup A, the baseline: raw schema + question -> SQL, one attempt, no extra help.
 
+Setups B and C reuse it with a richer schema text, so the only difference is the schema.
+
 Every later setup is compared with this one, so it has to be a fair opponent. It gets a clear
 prompt and may refuse. It gets no descriptions, sample values, examples or retries, because
 those are the features being measured.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from pydantic import BaseModel, Field
 
@@ -42,10 +44,13 @@ class Answer:
     refusal: str | None = None
     error: str | None = None
     llm: LLMResult | None = None
+    tables: list[str] = field(default_factory=list)  # setup C: the tables it was shown
 
 
-def answer(question: str, llm: LLM, executor: Executor) -> Answer:
-    system = SYSTEM.format(today=DATASET_TODAY, schema=executor.schema())
+def answer(question: str, llm: LLM, executor: Executor, schema: str | None = None) -> Answer:
+    """Answer with the given schema text, or the bare CREATE TABLE statements if none."""
+    schema = schema if schema is not None else executor.schema()
+    system = SYSTEM.format(today=DATASET_TODAY, schema=schema)
     reply = llm.ask(system, question, SQLAnswer)
     if reply.parsed is None:
         return Answer(error=reply.error, llm=reply)

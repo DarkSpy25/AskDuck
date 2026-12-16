@@ -2,10 +2,12 @@
 
 python -m eval.run_eval --check-gold                  check your own SQL, no LLM involved
 python -m eval.run_eval --setup A --model local       run the dev questions for free
-python -m eval.run_eval --setup A --model haiku       same, paid
+python -m eval.run_eval --setup B --model local       with the catalog
+python -m eval.run_eval --setup A --model haiku       paid
 """
 
 import argparse
+import hashlib
 import json
 import sys
 from datetime import datetime
@@ -15,18 +17,15 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, ValidationError, model_validator
 
-from askduck.baseline import text_to_sql
 from askduck.config import DEFAULT_DB
 from askduck.llm.budget import BudgetExceeded
 from askduck.llm.models import LLM, MODELS, LLMUnavailable
 from askduck.query.executor import Executor, QueryError
+from askduck.setups import SETUPS, catalog_path
 from eval.metrics import OUTCOMES, rows_match, summarise
 
 EVAL_DIR = Path(__file__).parent
 DEFAULT_QUESTIONS = EVAL_DIR / "datasets" / "olist" / "questions.yaml"
-
-# Setups B to E are added here as they get built.
-SETUPS = {"A": text_to_sql.answer}
 
 
 class Question(BaseModel):
@@ -122,10 +121,16 @@ def run(questions: list[Question], setup: str, llm: LLM, executor: Executor) -> 
                 "cost_usd": usage.cost_usd if usage else 0.0,
                 "latency_s": usage.latency_s if usage else None,
                 "cached": usage.cached if usage else None,
+                "tables": answer.tables or None,
             }
         )
         print(f"{outcome:<13}{question.id}: {question.question}")
     return records
+
+
+def catalog_hash() -> str:
+    """Fingerprint of the catalog, so results can be tied to the version that produced them."""
+    return hashlib.sha256(catalog_path.read_bytes()).hexdigest()[:12]
 
 
 def main() -> None:
@@ -171,6 +176,7 @@ def main() -> None:
                 "model": config.model,
                 "model_params": config.params,
                 "split": args.split,
+                "catalog_sha256": catalog_hash() if args.setup != "A" else None,
                 "limit": args.limit,
                 "summary": summary,
                 "records": records,

@@ -18,3 +18,6 @@ QUERY_TIMEOUT_S = 30.0
 
 # Olist's data ends in 2018, so "last month" has to count from a fixed day.
 DATASET_TODAY = "2018-08-31"
+
+# The semantic catalog: written by `askduck catalog build`, then checked by you.
+CATALOG_PATH = PROJECT_ROOT / "catalog" / "olist.yaml"

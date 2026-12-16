@@ -43,7 +43,7 @@ An AI-first data layer on DuckDB.
  │          annotator (LLM) ────┼──►  │   │                                            │
  │               │              │ catalog ▼                                           │
  │               ▼              │     │ validator ──✗──► error fed back to planner     │
- │          _nlq_catalog tables │     │   │ ✓              (max 3 attempts)            │
+ │     catalog/olist.yaml       │     │   │ ✓              (max 3 attempts)            │
  └──────────────────────────────┘     │   ▼                                            │
                                       │ compiler (QPL → SQL via sqlglot)               │
                                       │   ▼                                            │
@@ -79,8 +79,9 @@ askduck/
 │   │   ├── profiler.py        # types, null %, cardinality, top values, min/max
 │   │   └── annotator.py       # LLM: descriptions, synonyms, value meanings
 │   ├── catalog/
-│   │   ├── models.py          # pydantic: TableInfo, ColumnInfo, Example
-│   │   └── store.py           # read/write _nlq_* tables inside DuckDB
+│   │   ├── models.py          # pydantic models + YAML load/save
+│   │   └── render.py          # catalog → schema text for the prompt
+│   ├── setups.py              # setups A, B, C… side by side
 │   ├── qpl/
 │   │   ├── models.py          # pydantic models = the QPL spec
 │   │   ├── validator.py       # checks against the catalog
@@ -101,6 +102,7 @@ askduck/
 │   ├── run_eval.py            # runs a config over a dataset, writes results
 │   ├── metrics.py             # execution accuracy, etc.
 │   └── results/               # one JSON per run, committed
+├── catalog/olist.yaml         # the semantic catalog (committed, reviewed by hand)
 ├── data/                      # downloaded dataset (gitignored, not committed)
 └── tests/                     # unit tests for validator, compiler, profiler
 ```
@@ -164,17 +166,40 @@ No subqueries, window functions or CTEs in v0. Add them only when the eval shows
 
 ---
 
-## 5. Catalog (stored inside DuckDB)
+## 5. Catalog (a YAML file: `catalog/olist.yaml`)
 
-| Table | Columns |
-|---|---|
-| `_nlq_tables` | name, description, row_count, primary_key |
-| `_nlq_columns` | table, name, type, description, synonyms (list), semantic_type (id / category / date / money / free_text / …), unit, null_pct, cardinality, sample_values |
-| `_nlq_values` | table, column, value, meaning, synonyms. E.g. `beleza_saude` → "health and beauty", synonyms ["beauty", "cosmetics"] |
-| `_nlq_relationships` | from_table.col → to_table.col, source (declared / inferred / human) |
-| `_nlq_examples` | question, qpl_json, sql, source (seed / corrected), embedding (later) |
+*Changed in Week 2: the first plan stored the catalog in `_nlq_*` tables inside DuckDB, with a
+review command. A YAML file is simpler: you review it in any editor, Git shows every
+correction, and the database stays read-only.*
 
-Every LLM-written field has a `reviewed` flag. Write a small CLI (`askduck catalog review`) so you can check and fix the annotations by hand. Then you can report results for "LLM-only annotations" vs. "human-reviewed annotations", which is another interesting comparison.
+```yaml
+tables:
+  orders:
+    rows: 99441
+    description: …                 # LLM
+    reviewed: false
+    columns:
+      order_status:
+        type: VARCHAR
+        description: …             # LLM
+        synonyms: […]              # LLM
+        semantic_type: category    # LLM
+        unit: null                 # LLM
+        reviewed: false
+        null_pct: 0.0              # profiler, from here down
+        distinct: 8
+        unique: false
+        examples: [delivered, shipped, canceled]
+        values:                    # only for text columns with ≤ 100 values
+          delivered: {count: 96478, meaning: …, synonyms: […], reviewed: false}
+joins:                             # profiler: same name, every value found exactly once
+  - {left: order_items.order_id, right: orders.order_id}
+```
+
+Every LLM-written entry has a `reviewed` flag. To correct one, edit it and set `reviewed: true`;
+rebuilding never changes reviewed entries. That gives two results to compare: "LLM-only
+annotations" vs. "human-reviewed annotations". Example question–SQL pairs (Week 4) get their
+own file.
 
 ---
 
@@ -215,9 +240,9 @@ Run every config with the same model and the same prompts apart from the feature
 - ✅ Done when: you have a number for config **A**.
 
 ### Week 2: semantic ingestion
-- `profiler.py` (pure DuckDB SQL: `SUMMARIZE`, `approx_count_distinct`, top-k values).
-- `annotator.py`: one LLM call per table, with structured JSON output.
-- `catalog/store.py` and the review CLI.
+- `profiler.py` (pure DuckDB SQL: counts, min/max, top values, join detection).
+- `annotator.py`: one LLM call per table and one per coded column, with structured output.
+- The YAML catalog and `askduck catalog build` / `show`.
 - Add the catalog to the baseline prompt; implement the linker.
 - ✅ Done when: you have numbers for **B** and **C**.
 
@@ -227,7 +252,7 @@ Run every config with the same model and the same prompts apart from the feature
 - ✅ Done when: you have a number for **D** and a list of the failure categories you found.
 
 ### Week 4: examples, UI, write-up
-- `_nlq_examples` + similarity retrieval (start with simple keyword or TF-IDF; embeddings are optional).
+- An examples file + similarity retrieval (start with simple keyword or TF-IDF; embeddings are optional).
 - Streamlit UI showing plan, SQL, result and summary.
 - Final test-set runs for A–E. BIRD subset only if budget allows.
 - README: architecture diagram, QPL spec, results table, error analysis, limitations.
