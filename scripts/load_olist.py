@@ -27,8 +27,9 @@ ZIP_CODES = {
 
 
 def main():
-    files = {table: SOURCE / name for table, name in TABLES.items()}
-    missing = [path.name for path in files.values() if not path.is_file()]
+    # Unzipping often adds a folder of its own, so look in subfolders too.
+    found = {path.name: path for path in SOURCE.rglob("*.csv")}
+    missing = [name for name in TABLES.values() if name not in found]
     if missing:
         sys.exit(
             f"Missing from {SOURCE}:\n  "
@@ -36,6 +37,7 @@ def main():
             + "\n\nDownload 'Brazilian E-Commerce Public Dataset by Olist' from Kaggle and "
             "unzip it there."
         )
+    files = {table: found[name] for table, name in TABLES.items()}
     for table, rows in load_files(DEFAULT_DB, files, ZIP_CODES).items():
         print(f"{table:<16}{rows:>10,} rows")
     print(f"\nSaved to {DEFAULT_DB.relative_to(PROJECT_ROOT)}")

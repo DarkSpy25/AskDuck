@@ -21,4 +21,55 @@
 # - "Top 5" questions need a clear winner. Ties make correct answers look wrong.
 # - Relative dates ("last month") count from 2018-08-31.
 # - Check your SQL with: .venv/bin/python -m eval.run_eval --check-gold
-[]
+- id: customers-in-sao-paulo
+  question: How many different people from the state of São Paulo have placed an order?
+  split: dev
+  gold_sql: |
+    SELECT count(DISTINCT customer_unique_id)
+    FROM customers
+    WHERE customer_state = 'SP'
+  tags: [count, trap]
+  
+- id: top-products-by-units
+  question: >-
+    Which 5 products sold the most units, counting all orders whatever their status?
+    Return the product ID and the number of units, highest first.
+  split: dev
+  gold_sql: |
+    SELECT product_id, count(*) AS units_sold
+    FROM order_items
+    GROUP BY product_id
+    ORDER BY units_sold DESC
+    LIMIT 5
+  ordered: true
+  tags: [top-n]
+
+- id: worst-reviewed-product
+  question: >-
+    Which product with at least 50 reviews has the lowest average review score?
+    Count each review once per product. Return the product ID and its average score.
+  split: dev
+  gold_sql: |
+    WITH product_reviews AS (
+      SELECT DISTINCT i.product_id, r.review_id, r.review_score
+      FROM order_items AS i
+      JOIN order_reviews AS r ON r.order_id = i.order_id
+    )
+    SELECT product_id, avg(review_score) AS average_score
+    FROM product_reviews
+    GROUP BY product_id
+    HAVING count(*) >= 50
+    ORDER BY average_score
+    LIMIT 1
+  tags: [join, top-n, trap]
+
+- id: orders-per-payment-type
+  question: >-
+    How many different orders used each payment type?
+    Return the payment type and the number of orders.
+  split: dev
+  gold_sql: |
+    SELECT payment_type, count(DISTINCT order_id) AS orders
+    FROM order_payments
+    GROUP BY payment_type
+  tags: [count, trap]
