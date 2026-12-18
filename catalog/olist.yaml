@@ -1,0 +1,2421 @@
+# The AskDuck catalog: what the data means, written by an LLM and checked by you.
+#
+# To correct an entry, edit it and set `reviewed: true`. Rebuilding the catalog never
+# changes reviewed entries; it rewrites everything else.
+# Statistics (null_pct, distinct, unique, min, max, examples, count) come from the data and
+# are refreshed on every build.
+
+tables:
+  customers:
+    rows: 99441
+    description: The `customers` table contains information about each customer who has made a purchase
+      on the platform. Each row represents a unique customer.
+    reviewed: false
+    columns:
+      customer_id:
+        type: VARCHAR
+        description: A unique identifier for each customer, used to link customer data across different
+          tables.
+        synonyms:
+        - customer ID
+        - user ID
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 99441
+        unique: true
+        min: null
+        max: null
+        examples:
+        - 00012a2ce6f8dcda20d059ce98491703
+        - 000161a058600d5901f007fab4c27140
+        - 0001fd6190edaaf884bcaf3d49edf079
+        values: null
+      customer_unique_id:
+        type: VARCHAR
+        description: A unique identifier for each customer, used to link customer data across different
+          tables.
+        synonyms:
+        - customer ID
+        - user ID
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 96096
+        unique: false
+        min: null
+        max: null
+        examples:
+        - 8d50f5eadf50201ccdcedfb9e2ac8455
+        - 3e43e6105506432c953e165fb2acf44c
+        - 1b6c7548a2a1f9037c1fd3ddfed95f33
+        values: null
+      customer_zip_code_prefix:
+        type: VARCHAR
+        description: The prefix of the zip code associated with the customer's address.
+        synonyms:
+        - zip code
+        - postal code
+        semantic_type: location
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 14994
+        unique: false
+        min: null
+        max: null
+        examples:
+        - '22790'
+        - '24220'
+        - '22793'
+        values: null
+      customer_city:
+        type: VARCHAR
+        description: The city where the customer is located.
+        synonyms:
+        - city
+        - town
+        semantic_type: location
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 4119
+        unique: false
+        min: null
+        max: null
+        examples:
+        - sao paulo
+        - rio de janeiro
+        - belo horizonte
+        values: null
+      customer_state:
+        type: VARCHAR
+        description: The state where the customer is located.
+        synonyms:
+        - state
+        - province
+        semantic_type: location
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 27
+        unique: false
+        min: null
+        max: null
+        examples:
+        - SP
+        - RJ
+        - MG
+        values:
+          SP:
+            count: 41746
+            meaning: São Paulo
+            synonyms:
+            - São Paulo
+            - SP
+            - Paulo
+            - Paulista
+            reviewed: false
+          RJ:
+            count: 12852
+            meaning: Rio de Janeiro
+            synonyms:
+            - RJ
+            - Rio
+            - Fluminense
+            - Fluminense
+            reviewed: false
+          MG:
+            count: 11635
+            meaning: Minas Gerais
+            synonyms:
+            - MG
+            - Belo Horizonte
+            - Belo Horizontino
+            - Belo Horizontino
+            reviewed: false
+          RS:
+            count: 5466
+            meaning: Rio Grande do Sul
+            synonyms:
+            - RS
+            - RSul
+            - Gaúcho
+            - Gaúcho
+            reviewed: false
+          PR:
+            count: 5045
+            meaning: Paraná
+            synonyms:
+            - PR
+            - Curitiba
+            - Paranaense
+            - Paranaense
+            reviewed: false
+          SC:
+            count: 3637
+            meaning: Santa Catarina
+            synonyms:
+            - SC
+            - Florianópolis
+            - Floripa
+            - Floripa
+            reviewed: false
+          BA:
+            count: 3380
+            meaning: Bahia
+            synonyms:
+            - BA
+            - Salvador
+            - Bahiano
+            - Bahiano
+            reviewed: false
+          DF:
+            count: 2140
+            meaning: Distrito Federal
+            synonyms:
+            - DF
+            - Brasília
+            - Brasileiro
+            - Brasileiro
+            reviewed: false
+          ES:
+            count: 2033
+            meaning: Espírito Santo
+            synonyms:
+            - ES
+            - Vitória
+            - Espirita
+            - Espirita
+            reviewed: false
+          GO:
+            count: 2020
+            meaning: Goiás
+            synonyms:
+            - GO
+            - Goiânia
+            - Goiano
+            - Goiano
+            reviewed: false
+          PE:
+            count: 1652
+            meaning: Pernambuco
+            synonyms:
+            - PE
+            - Recife
+            - Pernambucano
+            - Pernambucano
+            reviewed: false
+          CE:
+            count: 1336
+            meaning: Ceará
+            synonyms:
+            - CE
+            - Fortaleza
+            - Ceariano
+            - Ceariano
+            reviewed: false
+          PA:
+            count: 975
+            meaning: Pará
+            synonyms:
+            - PA
+            - Belém
+            - Paranaense
+            - Paranaense
+            reviewed: false
+          MT:
+            count: 907
+            meaning: Mato Grosso
+            synonyms:
+            - MT
+            - Cuiabá
+            - Mato Grossense
+            - Mato Grossense
+            reviewed: false
+          MA:
+            count: 747
+            meaning: Maranhão
+            synonyms:
+            - MA
+            - São Luís
+            - Maranhense
+            - Maranhense
+            reviewed: false
+          MS:
+            count: 715
+            meaning: Mato Grosso do Sul
+            synonyms:
+            - MS
+            - Campo Grande
+            - Mato Grossense
+            - Mato Grossense
+            reviewed: false
+          PB:
+            count: 536
+            meaning: Paraíba
+            synonyms:
+            - PB
+            - João Pessoa
+            - Paraibano
+            - Paraibano
+            reviewed: false
+          PI:
+            count: 495
+            meaning: Piauí
+            synonyms:
+            - PI
+            - Teresina
+            - Piauiense
+            - Piauiense
+            reviewed: false
+          RN:
+            count: 485
+            meaning: Rio Grande do Norte
+            synonyms:
+            - RN
+            - Natal
+            - Nordestino
+            - Nordestino
+            reviewed: false
+          AL:
+            count: 413
+            meaning: Alagoas
+            synonyms:
+            - AL
+            - Maceió
+            - Alagoano
+            - Alagoano
+            reviewed: false
+          SE:
+            count: 350
+            meaning: Sergipe
+            synonyms:
+            - SE
+            - Aracaju
+            - Sergipano
+            - Sergipano
+            reviewed: false
+          TO:
+            count: 280
+            meaning: Tocantins
+            synonyms:
+            - TO
+            - Palmas
+            - Tocantinense
+            - Tocantinense
+            reviewed: false
+          RO:
+            count: 253
+            meaning: Rondônia
+            synonyms:
+            - RO
+            - Porto Velho
+            - Rondoniano
+            - Rondoniano
+            reviewed: false
+          AM:
+            count: 148
+            meaning: Amazonas
+            synonyms:
+            - AM
+            - Manaus
+            - Amazonense
+            - Amazonense
+            reviewed: false
+          AC:
+            count: 81
+            meaning: Acre
+            synonyms:
+            - AC
+            - Rio Branco
+            - Acreano
+            - Acreano
+            reviewed: false
+          AP:
+            count: 68
+            meaning: Amapá
+            synonyms:
+            - AP
+            - Macapá
+            - Amapáense
+            - Amapáense
+            reviewed: false
+          RR:
+            count: 46
+            meaning: Roraima
+            synonyms:
+            - RR
+            - Boa Vista
+            - Roraimense
+            - Roraimense
+            reviewed: false
+  geolocation:
+    rows: 1000163
+    description: The `geolocation` table contains information about the geographical locations of customers,
+      including their zip code prefixes, latitude, longitude, city, and state. This data helps in understanding
+      the distribution of customers across different regions.
+    reviewed: false
+    columns:
+      geolocation_zip_code_prefix:
+        type: VARCHAR
+        description: The prefix of the zip code, which is unique per row and identifies a specific geographic
+          area.
+        synonyms:
+        - zip code
+        - postal code
+        semantic_type: text
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 19015
+        unique: false
+        min: null
+        max: null
+        examples:
+        - '24220'
+        - '24230'
+        - '38400'
+        values: null
+      geolocation_lat:
+        type: DOUBLE
+        description: The latitude of the location, ranging from -36.6053744107061 to 45.06593318269697.
+          It identifies a specific point on the Earth's surface.
+        synonyms:
+        - latitude
+        - lat
+        semantic_type: number
+        unit: degrees
+        reviewed: false
+        null_pct: 0.0
+        distinct: 717372
+        unique: false
+        min: '-36.6053744107061'
+        max: '45.06593318269697'
+        examples:
+        - '-27.102098999999946'
+        - '-23.495901469908656'
+        - '-23.506049208479613'
+        values: null
+      geolocation_lng:
+        type: DOUBLE
+        description: The longitude of the location, ranging from -101.46676644931476 to 121.10539381057764.
+          It identifies a specific point on the Earth's surface.
+        synonyms:
+        - longitude
+        - lng
+        semantic_type: number
+        unit: degrees
+        reviewed: false
+        null_pct: 0.0
+        distinct: 717615
+        unique: false
+        min: '-101.46676644931476'
+        max: '121.10539381057764'
+        examples:
+        - '-48.62961349999995'
+        - '-46.87468669635919'
+        - '-46.71737739541604'
+        values: null
+      geolocation_city:
+        type: VARCHAR
+        description: The city where the location is situated, with 'sao paulo', 'rio de janeiro', and
+          'belo horizonte' being the most common values.
+        synonyms:
+        - city
+        - town
+        semantic_type: text
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 8011
+        unique: false
+        min: null
+        max: null
+        examples:
+        - sao paulo
+        - rio de janeiro
+        - belo horizonte
+        values: null
+      geolocation_state:
+        type: VARCHAR
+        description: The state where the location is situated, with 'SP', 'MG', and 'RJ' being the most
+          common values.
+        synonyms:
+        - state
+        - province
+        semantic_type: text
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 27
+        unique: false
+        min: null
+        max: null
+        examples:
+        - SP
+        - MG
+        - RJ
+        values:
+          SP:
+            count: 404268
+            meaning: São Paulo
+            synonyms:
+            - Paulista
+            - São Paulo State
+            - SP State
+            - Paulo
+            reviewed: false
+          MG:
+            count: 126336
+            meaning: Minas Gerais
+            synonyms:
+            - Mineira
+            - MG State
+            - Minas Gerais State
+            - Belo Horizonte
+            reviewed: false
+          RJ:
+            count: 121169
+            meaning: Rio de Janeiro
+            synonyms:
+            - Fluminense
+            - RJ State
+            - Rio State
+            - Rio de Janeiro State
+            reviewed: false
+          RS:
+            count: 61851
+            meaning: Rio Grande do Sul
+            synonyms:
+            - RS State
+            - Gaucho
+            - RS Region
+            - Sul
+            reviewed: false
+          PR:
+            count: 57859
+            meaning: Paraná
+            synonyms:
+            - PR State
+            - Parana
+            - Parana State
+            - Curitiba
+            reviewed: false
+          SC:
+            count: 38328
+            meaning: Santa Catarina
+            synonyms:
+            - SC State
+            - Catarinense
+            - Santa Catarina State
+            - Florianópolis
+            reviewed: false
+          BA:
+            count: 36045
+            meaning: Bahia
+            synonyms:
+            - Bahiano
+            - BA State
+            - Bahia State
+            - Salvador
+            reviewed: false
+          GO:
+            count: 20139
+            meaning: Goiás
+            synonyms:
+            - Goiás State
+            - Goiano
+            - GO State
+            - Goiás Region
+            reviewed: false
+          ES:
+            count: 16748
+            meaning: Espírito Santo
+            synonyms:
+            - Espírito Santo State
+            - Espirita
+            - ES State
+            - Vitória
+            reviewed: false
+          PE:
+            count: 16432
+            meaning: Pernambuco
+            synonyms:
+            - Pernambucano
+            - PE State
+            - Pernambuco State
+            - Recife
+            reviewed: false
+          DF:
+            count: 12986
+            meaning: Distrito Federal
+            synonyms:
+            - Federal District
+            - DF State
+            - Brasília
+            - Federal Capital
+            reviewed: false
+          MT:
+            count: 12031
+            meaning: Mato Grosso
+            synonyms:
+            - MT State
+            - Mato Grosso State
+            - Matogrossense
+            - Cuiabá
+            reviewed: false
+          CE:
+            count: 11674
+            meaning: Ceará
+            synonyms:
+            - Ceará State
+            - Ceará
+            - Ceará State
+            - Fortaleza
+            reviewed: false
+          PA:
+            count: 10853
+            meaning: Pará
+            synonyms:
+            - PA State
+            - Pará State
+            - Pará
+            - Belém
+            reviewed: false
+          MS:
+            count: 10431
+            meaning: Mato Grosso do Sul
+            synonyms:
+            - MS State
+            - Mato Grosso do Sul State
+            - Matogrossense do Sul
+            - Campo Grande
+            reviewed: false
+          MA:
+            count: 7853
+            meaning: Maranhão
+            synonyms:
+            - MA State
+            - Maranhão State
+            - Maranhense
+            - São Luís
+            reviewed: false
+          PB:
+            count: 5538
+            meaning: Paraíba
+            synonyms:
+            - PB State
+            - Paraíba State
+            - Paraíbano
+            - João Pessoa
+            reviewed: false
+          RN:
+            count: 5041
+            meaning: Rio Grande do Norte
+            synonyms:
+            - RN State
+            - Norte
+            - Rio Grande do Norte State
+            - Natal
+            reviewed: false
+          PI:
+            count: 4549
+            meaning: Piauí
+            synonyms:
+            - PI State
+            - Piauí State
+            - Piauiense
+            - Teresina
+            reviewed: false
+          AL:
+            count: 4183
+            meaning: Alagoas
+            synonyms:
+            - AL State
+            - Alagoano
+            - Alagoas State
+            - Maceió
+            reviewed: false
+          TO:
+            count: 3576
+            meaning: Tocantins
+            synonyms:
+            - TO State
+            - Tocantinense
+            - Tocantins State
+            - Palmas
+            reviewed: false
+          SE:
+            count: 3563
+            meaning: Sergipe
+            synonyms:
+            - SE State
+            - Sergipano
+            - Sergipe State
+            - Aracaju
+            reviewed: false
+          RO:
+            count: 3478
+            meaning: Rondônia
+            synonyms:
+            - RO State
+            - Rondônia State
+            - Rondôniense
+            - Porto Velho
+            reviewed: false
+          AM:
+            count: 2432
+            meaning: Amazonas
+            synonyms:
+            - AM State
+            - Amazonas State
+            - Amazonense
+            - Manaus
+            reviewed: false
+          AC:
+            count: 1301
+            meaning: Acre
+            synonyms:
+            - AC State
+            - Acre State
+            - Acreano
+            - Rio Branco
+            reviewed: false
+          AP:
+            count: 853
+            meaning: Amapá
+            synonyms:
+            - AP State
+            - Amapá State
+            - Amapá
+            - Macapá
+            reviewed: false
+          RR:
+            count: 646
+            meaning: Roraima
+            synonyms:
+            - RR State
+            - Roraima State
+            - Roraimense
+            - Boa Vista
+            reviewed: false
+  order_items:
+    rows: 112650
+    description: A row in the `order_items` table represents an individual item within an order, linking
+      the order to the product and seller involved.
+    reviewed: false
+    columns:
+      order_id:
+        type: VARCHAR
+        description: A unique identifier for the order containing the item.
+        synonyms:
+        - order number
+        - order reference
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 98666
+        unique: false
+        min: null
+        max: null
+        examples:
+        - 8272b63d03f5f79c56e9e4120aec44ef
+        - 1b15974a0141d54e36626dca3fdc731a
+        - ab14fdcfbe524636d65ee38360e22ce8
+        values: null
+      order_item_id:
+        type: BIGINT
+        description: A unique identifier for each item within a specific order.
+        synonyms:
+        - item number
+        - order detail id
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 21
+        unique: false
+        min: '1'
+        max: '21'
+        examples:
+        - '1'
+        - '2'
+        - '3'
+        values: null
+      product_id:
+        type: VARCHAR
+        description: A unique identifier for the product being ordered.
+        synonyms:
+        - product code
+        - item code
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 32951
+        unique: false
+        min: null
+        max: null
+        examples:
+        - aca2eb7d00ea1a7b8ebd4e68314663af
+        - 99a4788cb24856965c36a24e339b6058
+        - 422879e10f46682990de24d770e7f83d
+        values: null
+      seller_id:
+        type: VARCHAR
+        description: A unique identifier for the seller who is selling the product.
+        synonyms:
+        - seller code
+        - vendor id
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 3095
+        unique: false
+        min: null
+        max: null
+        examples:
+        - 6560211a19b47992c3666cc44a7e94c0
+        - 4a3ca9315b744ce9f8e9374361493884
+        - 1f50f920176fa81dab994f9023523100
+        values: null
+      shipping_limit_date:
+        type: TIMESTAMP
+        description: The latest date by which the item must be shipped.
+        synonyms:
+        - shipping deadline
+        - delivery deadline
+        semantic_type: date
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 93318
+        unique: false
+        min: '2016-09-19 00:15:34'
+        max: '2020-04-09 22:35:08'
+        examples:
+        - '2017-07-21 18:25:23'
+        - '2018-03-01 02:50:48'
+        - '2017-08-30 14:30:23'
+        values: null
+      price:
+        type: DOUBLE
+        description: The price of the item.
+        synonyms:
+        - item price
+        - cost
+        semantic_type: money
+        unit: BRL
+        reviewed: false
+        null_pct: 0.0
+        distinct: 5968
+        unique: false
+        min: '0.85'
+        max: '6735.0'
+        examples:
+        - '59.9'
+        - '69.9'
+        - '49.9'
+        values: null
+      freight_value:
+        type: DOUBLE
+        description: The cost of shipping the item.
+        synonyms:
+        - shipping cost
+        - delivery cost
+        semantic_type: money
+        unit: BRL
+        reviewed: false
+        null_pct: 0.0
+        distinct: 6999
+        unique: false
+        min: '0.0'
+        max: '409.68'
+        examples:
+        - '15.1'
+        - '7.78'
+        - '14.1'
+        values: null
+  order_payments:
+    rows: 103886
+    description: The `order_payments` table contains details about each payment made for an order, including
+      the payment method, installment details, and value.
+    reviewed: false
+    columns:
+      order_id:
+        type: VARCHAR
+        description: Unique identifier for each order, linking to the `orders` table.
+        synonyms:
+        - order number
+        - purchase ID
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 99440
+        unique: false
+        min: null
+        max: null
+        examples:
+        - fa65dad1b0e818e3ccc5cb0e39231352
+        - ccf804e764ed5650cd8759557269dc13
+        - 285c2e15bebd4ac83635ccc563dc71f4
+        values: null
+      payment_sequential:
+        type: BIGINT
+        description: Sequential number indicating the order of payments for a single order.
+        synonyms:
+        - payment sequence
+        - payment order
+        semantic_type: number
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 29
+        unique: false
+        min: '1'
+        max: '29'
+        examples:
+        - '1'
+        - '2'
+        - '3'
+        values: null
+      payment_type:
+        type: VARCHAR
+        description: Method of payment used, such as credit card, boleto, or voucher.
+        synonyms:
+        - payment method
+        - payment type
+        semantic_type: category
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 5
+        unique: false
+        min: null
+        max: null
+        examples:
+        - credit_card
+        - boleto
+        - voucher
+        values:
+          credit_card:
+            count: 76795
+            meaning: Payment made using a credit card.
+            synonyms:
+            - credit card
+            - card
+            - credit
+            - debit
+            reviewed: false
+          boleto:
+            count: 19784
+            meaning: Payment made using a Brazilian bank transfer slip.
+            synonyms:
+            - boleto
+            - bank transfer
+            - slip
+            - bank payment
+            reviewed: false
+          voucher:
+            count: 5775
+            meaning: Payment made using a pre-paid voucher.
+            synonyms:
+            - voucher
+            - gift card
+            - pre-paid card
+            - store card
+            reviewed: false
+          debit_card:
+            count: 1529
+            meaning: Payment made using a debit card.
+            synonyms:
+            - debit card
+            - debit
+            - card
+            - cash
+            reviewed: false
+          not_defined:
+            count: 3
+            meaning: The payment method is not specified or unknown.
+            synonyms:
+            - unknown
+            - not specified
+            - undefined
+            - unspecified
+            reviewed: false
+      payment_installments:
+        type: BIGINT
+        description: Number of installments for the payment, with 0 indicating a single payment.
+        synonyms:
+        - installments
+        - number of payments
+        semantic_type: number
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 24
+        unique: false
+        min: '0'
+        max: '24'
+        examples:
+        - '1'
+        - '2'
+        - '3'
+        values: null
+      payment_value:
+        type: DOUBLE
+        description: Total value of the payment.
+        synonyms:
+        - payment amount
+        - amount paid
+        semantic_type: number
+        unit: BRL
+        reviewed: false
+        null_pct: 0.0
+        distinct: 29077
+        unique: false
+        min: '0.0'
+        max: '13664.08'
+        examples:
+        - '50.0'
+        - '20.0'
+        - '100.0'
+        values: null
+  order_reviews:
+    rows: 99224
+    description: A row in the `order_reviews` table represents a customer's review of an order, including
+      details about the review and the order itself.
+    reviewed: false
+    columns:
+      review_id:
+        type: VARCHAR
+        description: A unique identifier for each review.
+        synonyms:
+        - review ID
+        - review identifier
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 98410
+        unique: false
+        min: null
+        max: null
+        examples:
+        - 08528f70f579f0c830189efc523d2182
+        - 0c76e7a547a531e7bf9f0b99cba071c1
+        - 1fb4ddc969e6bea80e38deec00393a6f
+        values: null
+      order_id:
+        type: VARCHAR
+        description: A unique identifier for each order, linking the review to the specific order.
+        synonyms:
+        - order ID
+        - order identifier
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 98673
+        unique: false
+        min: null
+        max: null
+        examples:
+        - 03c939fd7fd3b38f8485a0f95798f1f6
+        - 8e17072ec97ce29f0e1f111e598b0c85
+        - c88b1d1b157a9999ce368f218a407141
+        values: null
+      review_score:
+        type: BIGINT
+        description: The score given by the customer for the order, ranging from 1 (lowest) to 5 (highest).
+        synonyms:
+        - review rating
+        - customer rating
+        semantic_type: number
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 5
+        unique: false
+        min: '1'
+        max: '5'
+        examples:
+        - '5'
+        - '4'
+        - '1'
+        values: null
+      review_comment_title:
+        type: VARCHAR
+        description: The title of the review comment, often a short phrase summarizing the review.
+        synonyms:
+        - review title
+        - comment title
+        semantic_type: text
+        unit: null
+        reviewed: false
+        null_pct: 88.34
+        distinct: 4527
+        unique: false
+        min: null
+        max: null
+        examples:
+        - Recomendo
+        - recomendo
+        - Bom
+        values: null
+      review_comment_message:
+        type: VARCHAR
+        description: The detailed message of the review, providing more information about the customer's
+          experience.
+        synonyms:
+        - review message
+        - comment message
+        semantic_type: text
+        unit: null
+        reviewed: false
+        null_pct: 58.7
+        distinct: 36159
+        unique: false
+        min: null
+        max: null
+        examples:
+        - Muito bom
+        - Bom
+        - muito bom
+        values: null
+      review_creation_date:
+        type: TIMESTAMP
+        description: The date and time when the review was created.
+        synonyms:
+        - review date
+        - creation date
+        semantic_type: date
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 636
+        unique: false
+        min: '2016-10-02 00:00:00'
+        max: '2018-08-31 00:00:00'
+        examples:
+        - '2017-12-19 00:00:00'
+        - '2018-08-28 00:00:00'
+        - '2017-12-20 00:00:00'
+        values: null
+      review_answer_timestamp:
+        type: TIMESTAMP
+        description: The date and time when the seller responded to the review.
+        synonyms:
+        - response date
+        - answer date
+        semantic_type: date
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 98248
+        unique: false
+        min: '2016-10-07 18:32:28'
+        max: '2018-10-29 12:27:35'
+        examples:
+        - '2017-06-15 23:21:05'
+        - '2017-02-14 13:58:48'
+        - '2017-02-21 23:30:22'
+        values: null
+  orders:
+    rows: 99441
+    description: A row in the 'orders' table represents a single order made by a customer, including details
+      about the order's status, timestamps, and delivery information.
+    reviewed: false
+    columns:
+      order_id:
+        type: VARCHAR
+        description: A unique identifier for each order, used to track and reference specific orders.
+        synonyms:
+        - order number
+        - transaction ID
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 99441
+        unique: true
+        min: null
+        max: null
+        examples:
+        - 00010242fe8c5a6d1ba2dd792cb16214
+        - 00018f77f2f0320c557190d7a144bdd3
+        - 000229ec398224ef6ca0657da4fc703e
+        values: null
+      customer_id:
+        type: VARCHAR
+        description: A unique identifier for each customer who made an order.
+        synonyms:
+        - user ID
+        - customer number
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 99441
+        unique: true
+        min: null
+        max: null
+        examples:
+        - 00012a2ce6f8dcda20d059ce98491703
+        - 000161a058600d5901f007fab4c27140
+        - 0001fd6190edaaf884bcaf3d49edf079
+        values: null
+      order_status:
+        type: VARCHAR
+        description: The current status of the order, such as 'delivered', 'shipped', or 'canceled'.
+        synonyms:
+        - order state
+        - order condition
+        semantic_type: category
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 8
+        unique: false
+        min: null
+        max: null
+        examples:
+        - delivered
+        - shipped
+        - canceled
+        values:
+          delivered:
+            count: 96478
+            meaning: The order has been successfully delivered to the customer.
+            synonyms:
+            - received
+            - fulfilled
+            - completed
+            - delivered
+            reviewed: false
+          shipped:
+            count: 1107
+            meaning: The order has been dispatched from the warehouse.
+            synonyms:
+            - sent
+            - dispatched
+            - out for delivery
+            - shipped
+            reviewed: false
+          canceled:
+            count: 625
+            meaning: The order has been canceled and will not be processed.
+            synonyms:
+            - cancelled
+            - terminated
+            - aborted
+            - canceled
+            reviewed: false
+          unavailable:
+            count: 609
+            meaning: The order cannot be processed due to unavailability of the product.
+            synonyms:
+            - out of stock
+            - not available
+            - unavailable
+            - sold out
+            reviewed: false
+          invoiced:
+            count: 314
+            meaning: The order has been invoiced and the customer has been charged.
+            synonyms:
+            - billed
+            - charged
+            - invoiced
+            - billed
+            reviewed: false
+          processing:
+            count: 301
+            meaning: The order is currently being processed.
+            synonyms:
+            - being processed
+            - in progress
+            - under review
+            - processing
+            reviewed: false
+          created:
+            count: 5
+            meaning: The order has been created but not yet processed.
+            synonyms:
+            - new
+            - created
+            - pending
+            - initiated
+            reviewed: false
+          approved:
+            count: 2
+            meaning: The order has been approved for processing.
+            synonyms:
+            - approved
+            - confirmed
+            - authorized
+            - approved
+            reviewed: false
+      order_purchase_timestamp:
+        type: TIMESTAMP
+        description: The timestamp when the order was purchased.
+        synonyms:
+        - order date
+        - purchase time
+        semantic_type: date
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 98875
+        unique: false
+        min: '2016-09-04 21:15:19'
+        max: '2018-10-17 17:30:18'
+        examples:
+        - '2017-11-20 10:59:08'
+        - '2017-11-20 11:46:30'
+        - '2018-02-19 15:37:47'
+        values: null
+      order_approved_at:
+        type: TIMESTAMP
+        description: The timestamp when the order was approved for processing.
+        synonyms:
+        - approval time
+        - payment confirmation time
+        semantic_type: date
+        unit: null
+        reviewed: false
+        null_pct: 0.16
+        distinct: 90733
+        unique: false
+        min: '2016-09-15 12:16:38'
+        max: '2018-09-03 17:40:06'
+        examples:
+        - '2018-02-27 04:31:10'
+        - '2017-11-07 07:30:29'
+        - '2017-11-07 07:30:38'
+        values: null
+      order_delivered_carrier_date:
+        type: TIMESTAMP
+        description: The timestamp when the order was handed over to the delivery carrier.
+        synonyms:
+        - carrier received time
+        - dispatch time
+        semantic_type: date
+        unit: null
+        reviewed: false
+        null_pct: 1.79
+        distinct: 81018
+        unique: false
+        min: '2016-10-08 10:34:01'
+        max: '2018-09-11 19:48:28'
+        examples:
+        - '2018-05-09 15:48:00'
+        - '2018-05-10 18:29:00'
+        - '2018-05-07 12:31:00'
+        values: null
+      order_delivered_customer_date:
+        type: TIMESTAMP
+        description: The timestamp when the order was delivered to the customer.
+        synonyms:
+        - delivery time
+        - customer received time
+        semantic_type: date
+        unit: null
+        reviewed: false
+        null_pct: 2.98
+        distinct: 95664
+        unique: false
+        min: '2016-10-11 13:46:32'
+        max: '2018-10-17 13:22:46'
+        examples:
+        - '2016-10-27 17:32:07'
+        - '2017-06-19 18:47:51'
+        - '2017-12-02 00:26:45'
+        values: null
+      order_estimated_delivery_date:
+        type: TIMESTAMP
+        description: The estimated date when the order is expected to be delivered.
+        synonyms:
+        - estimated delivery time
+        - expected delivery date
+        semantic_type: date
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 459
+        unique: false
+        min: '2016-09-30 00:00:00'
+        max: '2018-11-12 00:00:00'
+        examples:
+        - '2017-12-20 00:00:00'
+        - '2018-03-12 00:00:00'
+        - '2018-03-13 00:00:00'
+        values: null
+  products:
+    rows: 32951
+    description: The `products` table contains detailed information about each product available in the
+      database, including its category, name length, description length, photos, weight, dimensions, and
+      unique identifier.
+    reviewed: false
+    columns:
+      product_id:
+        type: VARCHAR
+        description: A unique identifier for each product, used to link products with other tables.
+        synonyms:
+        - product ID
+        - item ID
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 32951
+        unique: true
+        min: null
+        max: null
+        examples:
+        - 00066f42aeeb9f3007548bb9d3f33c38
+        - 00088930e925c41fd95ebfe695fd2655
+        - 0009406fd7479715e4bef61dd91f2462
+        values: null
+      product_category_name:
+        type: VARCHAR
+        description: The category to which the product belongs, such as furniture, sports, or decor.
+        synonyms:
+        - category
+        - type
+        semantic_type: category
+        unit: null
+        reviewed: false
+        null_pct: 1.85
+        distinct: 73
+        unique: false
+        min: null
+        max: null
+        examples:
+        - cama_mesa_banho
+        - esporte_lazer
+        - moveis_decoracao
+        values:
+          cama_mesa_banho:
+            count: 3029
+            meaning: Furniture for bedrooms, living rooms, and bathrooms
+            synonyms:
+            - bedroom furniture
+            - living room furniture
+            - bathroom furniture
+            reviewed: false
+          esporte_lazer:
+            count: 2867
+            meaning: Sports and leisure equipment
+            synonyms:
+            - sports equipment
+            - leisure equipment
+            - outdoor equipment
+            reviewed: false
+          moveis_decoracao:
+            count: 2657
+            meaning: Decorative furniture
+            synonyms:
+            - decorative items
+            - home decor
+            - interior design
+            reviewed: false
+          beleza_saude:
+            count: 2444
+            meaning: Beauty and health products
+            synonyms:
+            - cosmetics
+            - healthcare products
+            - personal care
+            reviewed: false
+          utilidades_domesticas:
+            count: 2335
+            meaning: Domestic utilities and appliances
+            synonyms:
+            - household items
+            - appliances
+            - home essentials
+            reviewed: false
+          automotivo:
+            count: 1900
+            meaning: Automotive products
+            synonyms:
+            - car parts
+            - automotive accessories
+            - vehicle components
+            reviewed: false
+          informatica_acessorios:
+            count: 1639
+            meaning: Computer accessories
+            synonyms:
+            - computer peripherals
+            - tech accessories
+            - computer components
+            reviewed: false
+          brinquedos:
+            count: 1411
+            meaning: Toys
+            synonyms:
+            - games
+            - playthings
+            - children's toys
+            reviewed: false
+          relogios_presentes:
+            count: 1329
+            meaning: Watches and gifts
+            synonyms:
+            - watches
+            - gifts
+            - accessories
+            reviewed: false
+          telefonia:
+            count: 1134
+            meaning: Telecommunication products
+            synonyms:
+            - telephones
+            - cell phones
+            - communication devices
+            reviewed: false
+          bebes:
+            count: 919
+            meaning: Baby products
+            synonyms:
+            - baby items
+            - children's products
+            - nursery items
+            reviewed: false
+          perfumaria:
+            count: 868
+            meaning: Perfume and beauty products
+            synonyms:
+            - perfumes
+            - cosmetics
+            - beauty products
+            reviewed: false
+          fashion_bolsas_e_acessorios:
+            count: 849
+            meaning: Fashion bags and accessories
+            synonyms:
+            - handbags
+            - accessories
+            - fashion items
+            reviewed: false
+          papelaria:
+            count: 849
+            meaning: Stationery
+            synonyms:
+            - office supplies
+            - stationery
+            - pens
+            reviewed: false
+          cool_stuff:
+            count: 789
+            meaning: Cool gadgets and novelty items
+            synonyms:
+            - novelties
+            - gadgets
+            - fun items
+            reviewed: false
+          ferramentas_jardim:
+            count: 753
+            meaning: Garden tools
+            synonyms:
+            - garden equipment
+            - yard tools
+            - outdoor tools
+            reviewed: false
+          pet_shop:
+            count: 719
+            meaning: Pet products and services
+            synonyms:
+            - pet supplies
+            - pet care
+            - animal products
+            reviewed: false
+          eletronicos:
+            count: 517
+            meaning: Electronics
+            synonyms:
+            - electronics
+            - tech products
+            - gadgets
+            reviewed: false
+          construcao_ferramentas_construcao:
+            count: 400
+            meaning: Construction tools
+            synonyms:
+            - construction equipment
+            - building tools
+            - work tools
+            reviewed: false
+          eletrodomesticos:
+            count: 370
+            meaning: Appliances
+            synonyms:
+            - appliances
+            - home appliances
+            - electrical appliances
+            reviewed: false
+          malas_acessorios:
+            count: 349
+            meaning: Suitcases and accessories
+            synonyms:
+            - suitcases
+            - travel accessories
+            - luggage
+            reviewed: false
+          consoles_games:
+            count: 317
+            meaning: Video game consoles
+            synonyms:
+            - game consoles
+            - video games
+            - playstation
+            reviewed: false
+          moveis_escritorio:
+            count: 309
+            meaning: Office furniture
+            synonyms:
+            - office equipment
+            - desk furniture
+            - workplace furniture
+            reviewed: false
+          instrumentos_musicais:
+            count: 289
+            meaning: Musical instruments
+            synonyms:
+            - instruments
+            - musical equipment
+            - guitars
+            reviewed: false
+          eletroportateis:
+            count: 231
+            meaning: Portable electronics
+            synonyms:
+            - portable devices
+            - portable gadgets
+            - travel electronics
+            reviewed: false
+          casa_construcao:
+            count: 225
+            meaning: Home construction materials
+            synonyms:
+            - construction materials
+            - home building
+            - building supplies
+            reviewed: false
+          livros_interesse_geral:
+            count: 216
+            meaning: General interest books
+            synonyms:
+            - general books
+            - non-fiction
+            - reading material
+            reviewed: false
+          fashion_calcados:
+            count: 173
+            meaning: Footwear
+            synonyms:
+            - shoes
+            - footwear
+            - footwear accessories
+            reviewed: false
+          moveis_sala:
+            count: 156
+            meaning: Living room furniture
+            synonyms:
+            - living room items
+            - sitting room furniture
+            - room furniture
+            reviewed: false
+          climatizacao:
+            count: 124
+            meaning: Air conditioning and heating
+            synonyms:
+            - air conditioning
+            - heating
+            - climate control
+            reviewed: false
+          livros_tecnicos:
+            count: 123
+            meaning: Technical books
+            synonyms:
+            - technical literature
+            - professional books
+            - how-to books
+            reviewed: false
+          telefonia_fixa:
+            count: 116
+            meaning: Fixed-line telecommunication products
+            synonyms:
+            - landline telephones
+            - fixed-line equipment
+            - telephone equipment
+            reviewed: false
+          casa_conforto:
+            count: 111
+            meaning: Comfortable home items
+            synonyms:
+            - home comfort
+            - home furnishings
+            - home accessories
+            reviewed: false
+          alimentos_bebidas:
+            count: 104
+            meaning: Food and beverages
+            synonyms:
+            - food
+            - drinks
+            - groceries
+            reviewed: false
+          market_place:
+            count: 104
+            meaning: Marketplace items
+            synonyms:
+            - marketplace products
+            - marketplace goods
+            - marketplace items
+            reviewed: false
+          fashion_roupa_masculina:
+            count: 95
+            meaning: Men's clothing
+            synonyms:
+            - men's wear
+            - men's clothing
+            - men's apparel
+            reviewed: false
+          moveis_cozinha_area_de_servico_jantar_e_jardim:
+            count: 94
+            meaning: Kitchen and dining furniture
+            synonyms:
+            - kitchen furniture
+            - dining furniture
+            - home kitchen
+            reviewed: false
+          sinalizacao_e_seguranca:
+            count: 93
+            meaning: Signage and safety equipment
+            synonyms:
+            - signage
+            - safety equipment
+            - security equipment
+            reviewed: false
+          construcao_ferramentas_seguranca:
+            count: 91
+            meaning: Safety construction tools
+            synonyms:
+            - safety equipment
+            - construction safety
+            - workplace safety
+            reviewed: false
+          eletrodomesticos_2:
+            count: 90
+            meaning: Appliances
+            synonyms:
+            - appliances
+            - home appliances
+            - electrical appliances
+            reviewed: false
+          construcao_ferramentas_jardim:
+            count: 88
+            meaning: Garden tools
+            synonyms:
+            - garden equipment
+            - yard tools
+            - outdoor tools
+            reviewed: false
+          alimentos:
+            count: 82
+            meaning: Food
+            synonyms:
+            - food
+            - groceries
+            - edibles
+            reviewed: false
+          bebidas:
+            count: 81
+            meaning: Beverages
+            synonyms:
+            - drinks
+            - beverages
+            - liquid refreshment
+            reviewed: false
+          construcao_ferramentas_iluminacao:
+            count: 78
+            meaning: Lighting construction tools
+            synonyms:
+            - lighting equipment
+            - construction lighting
+            - workplace lighting
+            reviewed: false
+          agro_industria_e_comercio:
+            count: 74
+            meaning: Agriculture, industry, and commerce
+            synonyms:
+            - agriculture
+            - industry
+            - commerce
+            reviewed: false
+          industria_comercio_e_negocios:
+            count: 68
+            meaning: Industry, commerce, and business
+            synonyms:
+            - industry
+            - commerce
+            - business
+            reviewed: false
+          artigos_de_natal:
+            count: 65
+            meaning: Christmas items
+            synonyms:
+            - Christmas gifts
+            - holiday items
+            - festive items
+            reviewed: false
+          audio:
+            count: 58
+            meaning: Audio equipment
+            synonyms:
+            - audio equipment
+            - sound equipment
+            - audio devices
+            reviewed: false
+          artes:
+            count: 55
+            meaning: Arts and crafts
+            synonyms:
+            - crafts
+            - art supplies
+            - artistic items
+            reviewed: false
+          fashion_underwear_e_moda_praia:
+            count: 53
+            meaning: Underwear and beachwear
+            synonyms:
+            - underwear
+            - beachwear
+            - swimwear
+            reviewed: false
+          dvds_blu_ray:
+            count: 48
+            meaning: DVDs and Blu-ray discs
+            synonyms:
+            - DVDs
+            - Blu-ray discs
+            - video discs
+            reviewed: false
+          moveis_quarto:
+            count: 45
+            meaning: Bedroom furniture
+            synonyms:
+            - bedroom items
+            - sleeping furniture
+            - room furniture
+            reviewed: false
+          construcao_ferramentas_ferramentas:
+            count: 39
+            meaning: Construction tools
+            synonyms:
+            - construction equipment
+            - building tools
+            - work tools
+            reviewed: false
+          livros_importados:
+            count: 31
+            meaning: Imported books
+            synonyms:
+            - foreign books
+            - international books
+            - imported literature
+            reviewed: false
+          portateis_casa_forno_e_cafe:
+            count: 31
+            meaning: Portable kitchen items
+            synonyms:
+            - portable kitchen
+            - portable cooking
+            - portable dining
+            reviewed: false
+          pcs:
+            count: 30
+            meaning: Personal computers
+            synonyms:
+            - PCs
+            - computers
+            - laptops
+            reviewed: false
+          cine_foto:
+            count: 28
+            meaning: Cinema and photography equipment
+            synonyms:
+            - cinema equipment
+            - photography equipment
+            - film equipment
+            reviewed: false
+          fashion_roupa_feminina:
+            count: 27
+            meaning: Women's clothing
+            synonyms:
+            - women's wear
+            - women's clothing
+            - women's apparel
+            reviewed: false
+          musica:
+            count: 27
+            meaning: Music
+            synonyms:
+            - music
+            - songs
+            - audio
+            reviewed: false
+          artigos_de_festas:
+            count: 26
+            meaning: Party items
+            synonyms:
+            - party supplies
+            - party decorations
+            - party accessories
+            reviewed: false
+          artes_e_artesanato:
+            count: 19
+            meaning: Arts and crafts
+            synonyms:
+            - crafts
+            - art supplies
+            - artistic items
+            reviewed: false
+          fashion_esporte:
+            count: 19
+            meaning: Sports fashion
+            synonyms:
+            - sports apparel
+            - athletic wear
+            - fitness clothing
+            reviewed: false
+          flores:
+            count: 14
+            meaning: Flowers
+            synonyms:
+            - flowers
+            - bouquets
+            - plants
+            reviewed: false
+          fraldas_higiene:
+            count: 12
+            meaning: Baby diapers and hygiene products
+            synonyms:
+            - diapers
+            - hygiene products
+            - baby care
+            reviewed: false
+          la_cuisine:
+            count: 10
+            meaning: Cooking equipment
+            synonyms:
+            - cooking equipment
+            - kitchen equipment
+            - cooking tools
+            reviewed: false
+          moveis_colchao_e_estofado:
+            count: 10
+            meaning: Bedding and furniture
+            synonyms:
+            - bedding
+            - furniture
+            - sleeping items
+            reviewed: false
+          portateis_cozinha_e_preparadores_de_alimentos:
+            count: 10
+            meaning: Portable kitchen items
+            synonyms:
+            - portable kitchen
+            - portable cooking
+            - portable dining
+            reviewed: false
+          tablets_impressao_imagem:
+            count: 9
+            meaning: Tablet printers
+            synonyms:
+            - tablet printers
+            - image printers
+            - printers
+            reviewed: false
+          casa_conforto_2:
+            count: 5
+            meaning: Comfortable home items
+            synonyms:
+            - home comfort
+            - home furnishings
+            - home accessories
+            reviewed: false
+          fashion_roupa_infanto_juvenil:
+            count: 5
+            meaning: Children's clothing
+            synonyms:
+            - children's wear
+            - children's clothing
+            - children's apparel
+            reviewed: false
+          pc_gamer:
+            count: 3
+            meaning: Gamer computers
+            synonyms:
+            - gamer PCs
+            - gaming computers
+            - gaming laptops
+            reviewed: false
+          seguros_e_servicos:
+            count: 2
+            meaning: Insurance and services
+            synonyms:
+            - insurance
+            - services
+            - protection
+            reviewed: false
+          cds_dvds_musicais:
+            count: 1
+            meaning: CDs and DVDs with music
+            synonyms:
+            - CDs
+            - DVDs
+            - music discs
+            reviewed: false
+      product_name_lenght:
+        type: BIGINT
+        description: null
+        synonyms: []
+        semantic_type: null
+        unit: null
+        reviewed: false
+        null_pct: 1.85
+        distinct: 66
+        unique: false
+        min: '5'
+        max: '76'
+        examples:
+        - '60'
+        - '59'
+        - '58'
+        values: null
+      product_description_lenght:
+        type: BIGINT
+        description: null
+        synonyms: []
+        semantic_type: null
+        unit: null
+        reviewed: false
+        null_pct: 1.85
+        distinct: 2960
+        unique: false
+        min: '4'
+        max: '3992'
+        examples:
+        - '404'
+        - '729'
+        - '651'
+        values: null
+      product_photos_qty:
+        type: BIGINT
+        description: The number of photos associated with the product.
+        synonyms:
+        - photo count
+        - images
+        semantic_type: number
+        unit: count
+        reviewed: false
+        null_pct: 1.85
+        distinct: 19
+        unique: false
+        min: '1'
+        max: '20'
+        examples:
+        - '1'
+        - '2'
+        - '3'
+        values: null
+      product_weight_g:
+        type: BIGINT
+        description: The weight of the product in grams.
+        synonyms:
+        - weight
+        - mass
+        semantic_type: measurement
+        unit: grams
+        reviewed: false
+        null_pct: 0.01
+        distinct: 2204
+        unique: false
+        min: '0'
+        max: '40425'
+        examples:
+        - '200'
+        - '300'
+        - '150'
+        values: null
+      product_length_cm:
+        type: BIGINT
+        description: The length of the product in centimeters.
+        synonyms:
+        - length
+        - size
+        semantic_type: measurement
+        unit: cm
+        reviewed: false
+        null_pct: 0.01
+        distinct: 99
+        unique: false
+        min: '7'
+        max: '105'
+        examples:
+        - '16'
+        - '20'
+        - '30'
+        values: null
+      product_height_cm:
+        type: BIGINT
+        description: The height of the product in centimeters.
+        synonyms:
+        - height
+        - tallness
+        semantic_type: measurement
+        unit: cm
+        reviewed: false
+        null_pct: 0.01
+        distinct: 102
+        unique: false
+        min: '2'
+        max: '105'
+        examples:
+        - '10'
+        - '15'
+        - '20'
+        values: null
+      product_width_cm:
+        type: BIGINT
+        description: The width of the product in centimeters.
+        synonyms:
+        - width
+        - thickness
+        semantic_type: measurement
+        unit: cm
+        reviewed: false
+        null_pct: 0.01
+        distinct: 95
+        unique: false
+        min: '6'
+        max: '118'
+        examples:
+        - '11'
+        - '20'
+        - '16'
+        values: null
+  sellers:
+    rows: 3095
+    description: The 'sellers' table contains information about each seller in the database, including
+      their unique identifier, zip code prefix, city, and state. This table is crucial for linking orders
+      to their respective sellers and understanding the geographical distribution of sellers.
+    reviewed: false
+    columns:
+      seller_id:
+        type: VARCHAR
+        description: A unique identifier for each seller, used to link orders to their sellers.
+        synonyms:
+        - seller ID
+        - seller unique ID
+        semantic_type: id
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 3095
+        unique: true
+        min: null
+        max: null
+        examples:
+        - 0015a82c2db000af6aaaf3ae2ecb0532
+        - 001cca7ae9ae17fb1caed9dfb1094831
+        - 001e6ad469a905060d959994f1b41e4f
+        values: null
+      seller_zip_code_prefix:
+        type: VARCHAR
+        description: The prefix of the zip code where the seller is located, used to group sellers by
+          geographic area.
+        synonyms:
+        - zip code
+        - postal code
+        semantic_type: location
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 2246
+        unique: false
+        min: null
+        max: null
+        examples:
+        - '14940'
+        - '13660'
+        - '13920'
+        values: null
+      seller_city:
+        type: VARCHAR
+        description: The city where the seller is located, used to identify the local market for sellers.
+        synonyms:
+        - city
+        - town
+        semantic_type: location
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 611
+        unique: false
+        min: null
+        max: null
+        examples:
+        - sao paulo
+        - curitiba
+        - rio de janeiro
+        values: null
+      seller_state:
+        type: VARCHAR
+        description: The state where the seller is located, used to identify the regional market for sellers.
+        synonyms:
+        - state
+        - province
+        semantic_type: location
+        unit: null
+        reviewed: false
+        null_pct: 0.0
+        distinct: 23
+        unique: false
+        min: null
+        max: null
+        examples:
+        - SP
+        - PR
+        - MG
+        values:
+          SP:
+            count: 1849
+            meaning: São Paulo
+            synonyms:
+            - São Paulo
+            - SP
+            - Paulo
+            - Paulista
+            reviewed: false
+          PR:
+            count: 349
+            meaning: Paraná
+            synonyms:
+            - Paraná
+            - PR
+            - Paranaense
+            - Parana
+            reviewed: false
+          MG:
+            count: 244
+            meaning: Minas Gerais
+            synonyms:
+            - Minas Gerais
+            - MG
+            - Mineiro
+            - Minas
+            reviewed: false
+          SC:
+            count: 190
+            meaning: Santa Catarina
+            synonyms:
+            - Santa Catarina
+            - SC
+            - Catarinense
+            - Catarina
+            reviewed: false
+          RJ:
+            count: 171
+            meaning: Rio de Janeiro
+            synonyms:
+            - Rio de Janeiro
+            - RJ
+            - Fluminense
+            - Fluminense
+            reviewed: false
+          RS:
+            count: 129
+            meaning: Rio Grande do Sul
+            synonyms:
+            - Rio Grande do Sul
+            - RS
+            - Gaúcho
+            - Gaúcho
+            reviewed: false
+          GO:
+            count: 40
+            meaning: Goiás
+            synonyms:
+            - Goiás
+            - GO
+            - Goiano
+            - Goiano
+            reviewed: false
+          DF:
+            count: 30
+            meaning: Distrito Federal
+            synonyms:
+            - Distrito Federal
+            - DF
+            - Federal
+            - Federal
+            reviewed: false
+          ES:
+            count: 23
+            meaning: Espírito Santo
+            synonyms:
+            - Espírito Santo
+            - ES
+            - Santista
+            - Santista
+            reviewed: false
+          BA:
+            count: 19
+            meaning: Bahia
+            synonyms:
+            - Bahia
+            - BA
+            - Baiano
+            - Baiano
+            reviewed: false
+          CE:
+            count: 13
+            meaning: Ceará
+            synonyms:
+            - Ceará
+            - CE
+            - Ceariano
+            - Ceariano
+            reviewed: false
+          PE:
+            count: 9
+            meaning: Pernambuco
+            synonyms:
+            - Pernambuco
+            - PE
+            - Pernambucano
+            - Pernambucano
+            reviewed: false
+          PB:
+            count: 6
+            meaning: Paraíba
+            synonyms:
+            - Paraíba
+            - PB
+            - Paraibano
+            - Paraibano
+            reviewed: false
+          MS:
+            count: 5
+            meaning: Mato Grosso do Sul
+            synonyms:
+            - Mato Grosso do Sul
+            - MS
+            - Mato Grossense
+            - Mato Grossense
+            reviewed: false
+          RN:
+            count: 5
+            meaning: Rio Grande do Norte
+            synonyms:
+            - Rio Grande do Norte
+            - RN
+            - Nordestino
+            - Nordestino
+            reviewed: false
+          MT:
+            count: 4
+            meaning: Mato Grosso
+            synonyms:
+            - Mato Grosso
+            - MT
+            - Mato Grossense
+            - Mato Grossense
+            reviewed: false
+          RO:
+            count: 2
+            meaning: Rondônia
+            synonyms:
+            - Rondônia
+            - RO
+            - Rondoniano
+            - Rondoniano
+            reviewed: false
+          SE:
+            count: 2
+            meaning: Sergipe
+            synonyms:
+            - Sergipe
+            - SE
+            - Sergipano
+            - Sergipano
+            reviewed: false
+          AC:
+            count: 1
+            meaning: Acre
+            synonyms:
+            - Acre
+            - AC
+            - Acreano
+            - Acreano
+            reviewed: false
+          AM:
+            count: 1
+            meaning: Amazonas
+            synonyms:
+            - Amazonas
+            - AM
+            - Amazonense
+            - Amazonense
+            reviewed: false
+          MA:
+            count: 1
+            meaning: Maranhão
+            synonyms:
+            - Maranhão
+            - MA
+            - Maranhense
+            - Maranhense
+            reviewed: false
+          PA:
+            count: 1
+            meaning: Pará
+            synonyms:
+            - Pará
+            - PA
+            - Paranaense
+            - Paranaense
+            reviewed: false
+          PI:
+            count: 1
+            meaning: Piauí
+            synonyms:
+            - Piauí
+            - PI
+            - Piauiense
+            - Piauiense
+            reviewed: false
+joins:
+- left: customers.customer_id
+  right: orders.customer_id
+- left: order_items.order_id
+  right: orders.order_id
+- left: order_items.product_id
+  right: products.product_id
+- left: order_items.seller_id
+  right: sellers.seller_id
+- left: order_payments.order_id
+  right: orders.order_id
+- left: order_reviews.order_id
+  right: orders.order_id

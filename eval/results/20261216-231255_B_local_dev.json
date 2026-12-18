@@ -1,0 +1,101 @@
+{
+  "time": "2026-12-16T23:12:55",
+  "setup": "B",
+  "model": "qwen2.5-coder:7b",
+  "model_params": {
+    "temperature": 0,
+    "seed": 0,
+    "num_ctx": 16384,
+    "num_predict": 4000
+  },
+  "split": "dev",
+  "catalog_sha256": "ab31d195a2b6",
+  "limit": null,
+  "summary": {
+    "questions": 4,
+    "correct": 0,
+    "wrong_answer": 3,
+    "refused": 0,
+    "error": 1,
+    "accuracy": 0.0,
+    "safe_failure_rate": 0.25,
+    "median_latency_s": 4.925444583001081,
+    "input_tokens": 19431,
+    "output_tokens": 240,
+    "cost_usd": 0.0
+  },
+  "records": [
+    {
+      "id": "customers-in-sao-paulo",
+      "question": "How many different people from the state of São Paulo have placed an order?",
+      "tags": [
+        "count",
+        "trap"
+      ],
+      "outcome": "wrong_answer",
+      "sql": "SELECT COUNT(DISTINCT customer_id) FROM customers WHERE customer_state = 'SP'",
+      "refusal": null,
+      "error": null,
+      "input_tokens": 4849,
+      "output_tokens": 35,
+      "cost_usd": 0.0,
+      "latency_s": 10.429504167001141,
+      "cached": false,
+      "tables": null
+    },
+    {
+      "id": "top-products-by-units",
+      "question": "Which 5 products sold the most units, counting all orders whatever their status? Return the product ID and the number of units, highest first.",
+      "tags": [
+        "top-n"
+      ],
+      "outcome": "wrong_answer",
+      "sql": "SELECT product_id, SUM(order_item_id) AS total_units_sold FROM order_items GROUP BY product_id ORDER BY total_units_sold DESC LIMIT 5",
+      "refusal": null,
+      "error": null,
+      "input_tokens": 4863,
+      "output_tokens": 48,
+      "cost_usd": 0.0,
+      "latency_s": 2.29915258300025,
+      "cached": false,
+      "tables": null
+    },
+    {
+      "id": "worst-reviewed-product",
+      "question": "Which product with at least 50 reviews has the lowest average review score? Count each review once per product. Return the product ID and its average score.",
+      "tags": [
+        "join",
+        "top-n",
+        "trap"
+      ],
+      "outcome": "error",
+      "sql": "SELECT product_id, AVG(review_score) AS avg_score FROM order_reviews GROUP BY product_id HAVING COUNT(DISTINCT review_id) >= 50 ORDER BY avg_score ASC LIMIT 1",
+      "refusal": null,
+      "error": "Binder Error: Referenced column \"product_id\" not found in FROM clause!\nCandidate bindings: \"order_id\", \"review_id\", \"review_comment_title\", \"review_creation_date\", \"review_comment_message\"\n\nLINE 1: ..., AVG(review_score) AS avg_score FROM order_reviews GROUP BY product_id HAVING COUNT(DISTINCT review_id) >= 50 ORDER...\n                                                                        ^^^^^^^^^^",
+      "input_tokens": 4866,
+      "output_tokens": 119,
+      "cost_usd": 0.0,
+      "latency_s": 4.925444583001081,
+      "cached": false,
+      "tables": null
+    },
+    {
+      "id": "orders-per-payment-type",
+      "question": "How many different orders used each payment type? Return the payment type and the number of orders.",
+      "tags": [
+        "count",
+        "trap"
+      ],
+      "outcome": "wrong_answer",
+      "sql": "SELECT payment_type, COUNT(order_id) AS number_of_orders FROM order_payments GROUP BY payment_type;",
+      "refusal": null,
+      "error": null,
+      "input_tokens": 4853,
+      "output_tokens": 38,
+      "cost_usd": 0.0,
+      "latency_s": 1.8857975829996576,
+      "cached": false,
+      "tables": null
+    }
+  ]
+}
